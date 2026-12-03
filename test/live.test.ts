@@ -2967,7 +2967,9 @@ describe('the report', () => {
 
 // ---- the command ---------------------------------------------------------------------------------
 
-describe('npm run profile', () => {
+// Each test here runs the whole command, which collects every case set by running the scenarios, often more than once.
+// That takes a few seconds and grows with each case set; the default 5 s left too little room on a slower CI runner.
+describe('npm run profile', { timeout: 30_000 }, () => {
   const KEY = 'sk-test-SECRETKEY-0123456789';
   const BOTH = { ANTHROPIC_API_KEY: KEY, GEMINI_API_KEY: `${KEY}-g` };
   const dirs: string[] = [];
